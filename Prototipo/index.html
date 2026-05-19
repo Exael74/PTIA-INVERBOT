@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InverBot Prototipo</title>
+    <!-- Tailwind CSS (CDN para el prototipo rápido) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js para las gráficas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased">
+
+<div class="flex h-screen overflow-hidden">
+    
+    <!-- Sidebar -->
+    <aside class="w-64 bg-gray-900 text-white flex-shrink-0">
+        <div class="p-6">
+            <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-blue-500">InverBot</h1>
+            <p class="text-sm text-gray-400 mt-1">Predicción Inteligente</p>
+        </div>
+        <nav class="mt-4">
+            <a href="#" class="block py-3 px-6 bg-gray-800 border-l-4 border-teal-500 text-white">
+                <div class="flex items-center">
+                    <svg class="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    </svg>
+                    Dashboard
+                </div>
+            </a>
+            <a href="#" class="block py-3 px-6 text-gray-400 hover:bg-gray-800 hover:text-white transition-colors">
+                <div class="flex items-center">
+                    <svg class="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                    Histórico
+                </div>
+            </a>
+            <a href="#" class="block py-3 px-6 text-gray-400 hover:bg-gray-800 hover:text-white transition-colors">
+                <div class="flex items-center">
+                    <svg class="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    Ajustes
+                </div>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+        
+        <!-- Header -->
+        <header class="bg-white shadow-sm z-10">
+            <div class="px-8 py-4 flex items-center justify-between">
+                <h2 class="text-xl font-semibold text-gray-800">Panel Predictivo (Demo)</h2>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-500">Demo User</span>
+                    <img class="h-8 w-8 rounded-full border border-gray-200" src="https://ui-avatars.com/api/?name=Demo+User&background=0D8ABC&color=fff" alt="">
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 px-8 py-6">
+            
+            <!-- Controls -->
+            <div class="mb-8 flex flex-wrap gap-6 items-end">
+                <div class="w-64">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Activo (Ticker)</label>
+                    <select id="ticker-select" class="w-full bg-white border border-gray-300 rounded-md py-2 px-3 shadow-sm focus:outline-none focus:ring-teal-500 focus:border-teal-500">
+                        <option value="AAPL">Apple Inc. (AAPL)</option>
+                        <option value="GOOG">Alphabet Inc. (GOOG)</option>
+                        <option value="MSFT">Microsoft Corp. (MSFT)</option>
+                        <option value="NVDA" selected>NVIDIA Corp. (NVDA)</option>
+                    </select>
+                </div>
+                
+                <div class="w-48">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Rango de Datos</label>
+                    <select id="range-select" class="w-full bg-white border border-gray-300 rounded-md py-2 px-3 shadow-sm focus:outline-none focus:ring-teal-500 focus:border-teal-500">
+                        <option value="1mo">Último Mes</option>
+                        <option value="2y" selected>Últimos 2 Años</option>
+                    </select>
+                </div>
+
+                <button id="analyze-btn" class="bg-teal-600 hover:bg-teal-700 text-white font-medium py-2 px-6 rounded-md shadow-sm transition-colors duration-200 flex items-center">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Analizar
+                </button>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100 relative overflow-hidden">
+                    <div class="absolute right-0 top-0 h-full w-2 bg-blue-500"></div>
+                    <dt class="text-sm font-medium text-gray-500 truncate">Siguiente Predicción (1h)</dt>
+                    <dd class="mt-2 text-3xl font-bold text-gray-900" id="metric-next">$134.50</dd>
+                    <p class="mt-2 text-sm text-green-600 font-medium flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                        Tendencia Alcista
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100">
+                    <dt class="text-sm font-medium text-gray-500 truncate">Error Medio Absoluto (MAE)</dt>
+                    <dd class="mt-2 text-3xl font-semibold text-gray-900" id="metric-mae">1.12</dd>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100">
+                    <dt class="text-sm font-medium text-gray-500 truncate">Error Cuadrático (RMSE)</dt>
+                    <dd class="mt-2 text-3xl font-semibold text-gray-900" id="metric-rmse">1.45</dd>
+                </div>
+                 <!-- Card 4 -->
+                 <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-100">
+                    <dt class="text-sm font-medium text-gray-500 truncate">R² (Precisión)</dt>
+                    <dd class="mt-2 text-3xl font-semibold text-gray-900" id="metric-r2">0.985</dd>
+                </div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold text-gray-800">Comparativa: Real vs Predicho LSTMs</h3>
+                    <div class="flex items-center space-x-2 text-sm">
+                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-blue-500 mr-2"></span> Real</span>
+                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-teal-400 mr-2"></span> Predicción LSTM</span>
+                    </div>
+                </div>
+                <div class="relative h-96 w-full">
+                    <canvas id="predictionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Sentimiento Mock -->
+            <div class="mt-8 bg-white rounded-lg shadow-sm border border-gray-100 p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Análisis de Sentimiento Reciente (Mock NLP)</h3>
+                <div class="space-y-4 text-sm">
+                    <div class="flex items-start bg-green-50 p-4 rounded-md border border-green-100">
+                        <span class="bg-green-500 text-white rounded px-2 py-1 text-xs font-bold mr-3 mt-0.5">POSITIVO</span>
+                        <div>
+                            <p class="font-medium text-gray-900">Nvidia Anuncia Nuevos Chips Blackwell superando expectativas del mercado.</p>
+                            <p class="text-gray-500 text-xs mt-1">Fuente: Business Insider - Hace 2 horas</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start bg-gray-50 p-4 rounded-md border border-gray-200">
+                        <span class="bg-gray-500 text-white rounded px-2 py-1 text-xs font-bold mr-3 mt-0.5">NEUTRAL</span>
+                        <div>
+                            <p class="font-medium text-gray-900">Mercados abren estables a la espera de minutas de la FED.</p>
+                            <p class="text-gray-500 text-xs mt-1">Fuente: Bloomberg - Hace 5 horas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

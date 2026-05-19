@@ -10,7 +10,10 @@
 <section class="py-5 text-center text-white">
   <h1 class="display-5 fw-bold mb-2 text-6xl">Análisis <span class="gradient-text">Predictivo</span></h1>
   <h2 class="lead mb-4">
-    Este panel interactivo te permite explorar datos históricos y predicciones generadas por nuestros modelos de inteligencia artificial para ayudarte a tomar decisiones.<br> En la grafica puedes ver el precio predicho de la hora y compararlo con el precio real de la misma hora <br>(para ver una descripción de como se utiliza el dashboard ve al final de la pagina)
+    Este panel interactivo te permite explorar datos históricos y predicciones generadas por nuestros modelos de
+    inteligencia artificial para ayudarte a tomar decisiones.<br> En la grafica puedes ver el precio predicho de la hora
+    y compararlo con el precio real de la misma hora <br>(para ver una descripción de como se utiliza el dashboard ve al
+    final de la pagina)
   </h2>
 
 </section>
@@ -37,12 +40,9 @@
         </div>
         <!-- NUEVA fila: boton descargar BD actualizada -->
         <div class="col-md-4 col-sm-12 mt-3">
-          <a id="downloadUpdatedBtn"
-             class="btn btn-outline-info btn-lg w-100"
-             href="#"
-             data-bs-toggle="tooltip"
-             data-bs-placement="top"
-             title="Genera un CSV de 1 mes (velas de 1 h) para el ticker seleccionado, añade sentimiento y predicciones, y lo descarga.">
+          <a id="downloadUpdatedBtn" class="btn btn-outline-info btn-lg w-100" href="#" data-bs-toggle="tooltip"
+            data-bs-placement="top"
+            title="Genera un CSV de 1 mes (velas de 1 h) para el ticker seleccionado, añade sentimiento y predicciones, y lo descarga.">
             Generar y descargar BD del último mes&nbsp;(predicciones)
             <i class="bi bi-cloud-arrow-down ms-1"></i>
           </a>
@@ -103,9 +103,11 @@
   <ul class="list-unstyled text-white mb-4">
     <li>Selecciona un <span class="gradient-text">ticker</span> para el activo que quieras analizar.</li>
     <li>Elige el rango de tiempo en <span class="gradient-text">Dataset</span> para ajustar el periodo histórico.</li>
-    <li>Haz clic en el botón <span class="gradient-text">Actualizar</span> para refrescar la gráfica con datos y predicciones.</li>
+    <li>Haz clic en el botón <span class="gradient-text">Actualizar</span> para refrescar la gráfica con datos y
+      predicciones.</li>
     <li>Utiliza <span class="gradient-text">Descargar BD</span> para obtener un CSV con los datos originales.</li>
-    <li>Usa <span class="gradient-text">Generar y descargar BD del último mes</span> para ver y descargar un archivo CSV con predicciones del ultimo mes actualizado (terminando en la hora y dia en la cual toques el botón).</li>
+    <li>Usa <span class="gradient-text">Generar y descargar BD del último mes</span> para ver y descargar un archivo CSV
+      con predicciones del ultimo mes actualizado (terminando en la hora y dia en la cual toques el botón).</li>
   </ul>
 </section>
 {% endblock %}
